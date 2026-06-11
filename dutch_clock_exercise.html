@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hoe laat is het? - Nederlandse kloktijd</title>
+<style>
+:root{--blue:#1e4f8f;--green:#188064;--orange:#e6842a;--red:#d94242;--bg:#f6f8fb;--card:#fff;--ink:#182033;--muted:#667085;--ok:#138a43;--bad:#c93434}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#1e4f8f,#28a49b);color:white;padding:28px 18px;text-align:center}h1{margin:0;font-size:32px}header p{margin:10px 0 0;font-size:16px}
+main{max-width:1180px;margin:auto;padding:20px}.rules{background:white;border-radius:18px;padding:18px;box-shadow:0 2px 12px #0001;margin-bottom:20px}.rules h2{margin-top:0;color:var(--blue)}
+.rulegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.rule{border:1px solid #d8e1ee;border-radius:12px;padding:10px;background:#fbfdff;text-align:center}.rule b{color:var(--red);font-size:22px;display:block}.rule span{display:block;font-size:14px}.rule small{color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:bold;cursor:pointer}.primary{background:var(--blue);color:white}.secondary{background:#e8eef7;color:#173b67}.danger{background:#fff0f0;color:#a92c2c;border:1px solid #ffc9c9}.score{font-weight:bold;margin-left:auto;background:white;padding:10px 14px;border-radius:10px;border:1px solid #d8e1ee}
+.section{margin:24px 0 10px;padding:9px 14px;border-radius:12px;color:white;font-weight:bold;font-size:18px}.s1{background:var(--green)}.s2{background:#1592a5}.s3{background:#386db8}.s4{background:#7857a8}.s5{background:var(--orange)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:var(--card);border-radius:16px;padding:14px;border:1px solid #d8e1ee;box-shadow:0 1px 8px #0000000d}.topline{display:flex;justify-content:space-between;align-items:center}.num{background:var(--blue);color:white;border-radius:999px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-weight:bold}.digital{font-weight:bold;color:var(--muted)}
+.clockwrap{text-align:center;margin:8px 0}.clock{width:150px;height:150px}.answer{width:100%;padding:10px;border:1px solid #cfd8e3;border-radius:10px;font-size:15px}.feedback{min-height:24px;font-weight:bold;margin-top:8px}.ok{color:var(--ok)}.bad{color:var(--bad)}.hint{font-size:13px;color:var(--muted);margin-top:4px}.solution{display:none;margin-top:8px;background:#f1f7ff;border-left:4px solid var(--blue);padding:8px;border-radius:8px;font-weight:bold}
+footer{padding:24px;text-align:center;color:var(--muted)}
+@media print{header,.toolbar{display:none}.card{break-inside:avoid}.solution{display:block}body{background:white}main{max-width:none}}
+</style>
+</head>
+<body>
+<header><h1>Hoe laat is het? — Kloktijd in het Nederlands</h1><p>Vul het antwoord in en controleer meteen. Schrijf kleine letters, bijvoorbeeld: <b>kwart over drie</b>.</p></header>
+<main>
+<section class="rules"><h2>Snelle regels</h2><div class="rulegrid">
+<div class="rule"><b>:00</b><span>uur</span><small>08:00 = acht uur</small></div><div class="rule"><b>:05</b><span>vijf over</span><small>08:05 = vijf over acht</small></div><div class="rule"><b>:10</b><span>tien over</span><small>08:10 = tien over acht</small></div><div class="rule"><b>:15</b><span>kwart over</span><small>08:15 = kwart over acht</small></div><div class="rule"><b>:20</b><span>tien voor half</span><small>08:20 = tien voor half negen</small></div><div class="rule"><b>:25</b><span>vijf voor half</span><small>08:25 = vijf voor half negen</small></div><div class="rule"><b>:30</b><span>half + volgend uur</span><small>08:30 = half negen</small></div><div class="rule"><b>:35</b><span>vijf over half</span><small>08:35 = vijf over half negen</small></div><div class="rule"><b>:40</b><span>tien over half</span><small>08:40 = tien over half negen</small></div><div class="rule"><b>:45</b><span>kwart voor</span><small>08:45 = kwart voor negen</small></div><div class="rule"><b>:50</b><span>tien voor</span><small>08:50 = tien voor negen</small></div><div class="rule"><b>:55</b><span>vijf voor</span><small>08:55 = vijf voor negen</small></div>
+</div></section>
+<div class="toolbar"><button class="btn primary" onclick="checkAll()">Controleer alles</button><button class="btn secondary" onclick="showAnswers()">Toon antwoorden</button><button class="btn danger" onclick="resetAll()">Reset</button><div class="score" id="score">Score: 0 / 20</div></div>
+<div id="app"></div>
+</main><footer>Tip: bij “half” gebruik je altijd het volgende uur: 06:30 = half zeven.</footer>
+<script>
+const exercises=[
+{sec:'1. Basis — heel uur tot 5 minuten',cls:'s1',t:'08:00',a:['acht uur']},{sec:'1. Basis — heel uur tot 5 minuten',cls:'s1',t:'03:15',a:['kwart over drie']},{sec:'1. Basis — heel uur tot 5 minuten',cls:'s1',t:'06:30',a:['half zeven']},{sec:'1. Basis — heel uur tot 5 minuten',cls:'s1',t:'10:45',a:['kwart voor elf']},{sec:'1. Basis — heel uur tot 5 minuten',cls:'s1',t:'09:10',a:['tien over negen']},{sec:'1. Basis — heel uur tot 5 minuten',cls:'s1',t:'07:05',a:['vijf over zeven']},
+{sec:'2. Van 5 tot 25 minuten',cls:'s2',t:'02:25',a:['vijf voor half drie']},{sec:'2. Van 5 tot 25 minuten',cls:'s2',t:'11:20',a:['tien voor half twaalf']},{sec:'2. Van 5 tot 25 minuten',cls:'s2',t:'04:35',a:['vijf over half vijf']},{sec:'2. Van 5 tot 25 minuten',cls:'s2',t:'01:40',a:['tien over half twee']},{sec:'2. Van 5 tot 25 minuten',cls:'s2',t:'05:50',a:['tien voor zes']},{sec:'2. Van 5 tot 25 minuten',cls:'s2',t:'12:55',a:['vijf voor een','vijf voor één']},
+{sec:'3. Moeilijker — minuten rond half',cls:'s3',t:'07:23',a:['zeven minuten voor half acht','zeven voor half acht']},{sec:'3. Moeilijker — minuten rond half',cls:'s3',t:'08:27',a:['drie minuten voor half negen','drie voor half negen']},{sec:'3. Moeilijker — minuten rond half',cls:'s3',t:'09:33',a:['drie minuten over half tien','drie over half tien']},{sec:'3. Moeilijker — minuten rond half',cls:'s3',t:'10:38',a:['acht minuten over half elf','acht over half elf']},
+{sec:'4. Na half',cls:'s4',t:'11:42',a:['twaalf minuten over half twaalf','twaalf over half twaalf']},{sec:'4. Na half',cls:'s4',t:'01:48',a:['twaalf minuten voor twee','twaalf voor twee']},
+{sec:'5. Net voor het volgende uur',cls:'s5',t:'03:52',a:['acht minuten voor vier','acht voor vier']},{sec:'5. Net voor het volgende uur',cls:'s5',t:'06:58',a:['twee minuten voor zeven','twee voor zeven']}
+];
+function norm(s){return s.toLowerCase().trim().replace(/é/g,'e').replace(/\s+/g,' ')}
+function drawClock(time){let [h,m]=time.split(':').map(Number);let hourAngle=((h%12)+m/60)*30;let minAngle=m*6;let nums='';for(let n=1;n<=12;n++){let ang=(n*30-90)*Math.PI/180;let x=75+58*Math.cos(ang),y=75+58*Math.sin(ang)+5;nums+=`<text x="${x}" y="${y}" text-anchor="middle" font-size="13" font-weight="bold">${n}</text>`}return `<svg class="clock" viewBox="0 0 150 150"><circle cx="75" cy="75" r="70" fill="white" stroke="#111" stroke-width="3"/>${nums}<line x1="75" y1="75" x2="75" y2="25" stroke="#1e5da8" stroke-width="4" stroke-linecap="round" transform="rotate(${minAngle} 75 75)"/><line x1="75" y1="75" x2="75" y2="38" stroke="#d94242" stroke-width="5" stroke-linecap="round" transform="rotate(${hourAngle} 75 75)"/><circle cx="75" cy="75" r="5" fill="#222"/></svg>`}
+function render(){const app=document.getElementById('app');let html='',last='';exercises.forEach((e,i)=>{if(e.sec!==last){html+=`<div class="section ${e.cls}">${e.sec}</div><div class="grid">`;last=e.sec}else if(i>0&&exercises[i-1].sec!==e.sec){} html+=`<div class="card"><div class="topline"><span class="num">${i+1}</span><span class="digital">${e.t}</span></div><div class="clockwrap">${drawClock(e.t)}</div><input class="answer" id="ans${i}" placeholder="Schrijf je antwoord..." oninput="checkOne(${i},false)"><div class="feedback" id="fb${i}"></div><div class="hint">Let op: gebruik bij :30 het volgende uur.</div><div class="solution" id="sol${i}">Antwoord: ${e.a[0]}</div></div>`;if(i===exercises.length-1||exercises[i+1].sec!==e.sec)html+='</div>';});app.innerHTML=html}
+function checkOne(i,markEmpty=true){let val=norm(document.getElementById('ans'+i).value);let fb=document.getElementById('fb'+i);if(!val){fb.textContent=markEmpty?'Nog leeg.':'';fb.className='feedback bad';return false}let ok=exercises[i].a.map(norm).includes(val);fb.textContent=ok?'Goed':'Nog niet goed';fb.className='feedback '+(ok?'ok':'bad');return ok}
+function checkAll(){let ok=0;exercises.forEach((_,i)=>{if(checkOne(i))ok++});document.getElementById('score').textContent=`Score: ${ok} / ${exercises.length}`}
+function showAnswers(){exercises.forEach((_,i)=>document.getElementById('sol'+i).style.display='block')}
+function resetAll(){exercises.forEach((_,i)=>{document.getElementById('ans'+i).value='';document.getElementById('fb'+i).textContent='';document.getElementById('sol'+i).style.display='none'});document.getElementById('score').textContent='Score: 0 / 20'}
+render();
+</script>
+</body>
+</html>
